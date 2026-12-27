@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#100d0b" />
+  <title>GAUNTLET — The Labyrinth</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell" aria-label="Gauntlet first-person dungeon game">
+    <canvas id="game" aria-label="First-person dungeon view"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>GAUNTLET</strong><small>THE LABYRINTH</small></div></div>
+      <div class="level-pill"><span class="live-dot"></span><span id="level-label">LEVEL 01</span><i>◆</i><span id="foe-count">0 FOES</span></div>
+      <button id="pause-button" class="icon-button" aria-label="Pause game">Ⅱ</button>
+    </header>
+    <section class="status-panel" aria-label="Player status">
+      <div class="status-title"><span>CHAMPION</span><span id="class-label">VALKYRIE</span></div>
+      <div class="health-line"><span class="heart">♥</span><div class="bar"><div id="health-fill" class="bar-fill health-fill"></div></div><b id="health-value">100</b></div>
+      <div class="xp-line"><span>✦</span><div class="bar"><div id="xp-fill" class="bar-fill xp-fill"></div></div><b id="score-value">0000</b></div>
+      <div class="status-foot"><span>LEVEL <b id="hero-level">01</b></span><span>✚ <b id="lives-value">3</b></span><span>✧ <b id="potions-value">2</b></span></div>
+    </section>
+    <aside class="map-panel" aria-label="Dungeon map"><div class="map-heading">THE MAZE <span>◉ LIVE</span></div><canvas id="minimap" width="180" height="180"></canvas><div class="map-legend"><span><i class="you-dot"></i> YOU</span><span><i class="exit-dot"></i> EXIT</span></div></aside>
+    <div class="floor-label"><span class="floor-line"></span><span id="zone-name">THE FORGOTTEN KEEP</span><span class="floor-line"></span></div>
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="damage-flash"></div>
+    <footer class="bottom-hud">
+      <div class="weapon"><span class="weapon-icon">⚔</span><div><b>VORPAL BLADE</b><small>ARCANE BOLT <span id="ammo-label">∞</span></small></div></div>
+      <div class="hint"><kbd>W A S D</kbd> MOVE <span>·</span> <kbd>MOUSE</kbd> AIM <span>·</span> <kbd>CLICK</kbd> ATTACK <span>·</span> <kbd>E</kbd> USE</div>
+      <div class="objective"><span class="objective-gem">◆</span><span>FIND THE <b>EXIT</b></span></div>
+    </footer>
+    <div id="touch-controls" class="touch-controls" aria-hidden="true">
+      <div id="stick" class="stick"><i></i></div>
+      <div class="touch-actions"><button id="touch-potion" aria-label="Use potion">✧</button><button id="touch-attack" aria-label="Attack">⚔</button><button id="touch-use" aria-label="Use exit">↗</button></div>
+    </div>
+    <section id="start-screen" class="screen visible">
+      <div class="screen-card intro-card">
+        <div class="eyebrow"><span></span> A CLASSIC REBORN <span></span></div>
+        <div class="title-lockup"><div class="title-emblem">✦</div><h1>GAUNTLET</h1></div>
+        <p class="subtitle">THE LABYRINTH</p>
+        <p class="intro-copy">Descend into the endless keep.<br />Find the exit. Survive what hunts you.</p>
+        <div class="class-choice"><span>YOUR CHAMPION</span><strong>⚔ &nbsp; VALKYRIE</strong><small>STEADFAST · BLADEBOUND · UNYIELDING</small></div>
+        <button id="start-button" class="primary-button">ENTER THE DUNGEON <span>→</span></button>
+        <div class="controls-note">WASD to move <i>·</i> Mouse to look <i>·</i> Click to attack <i>·</i> E at the portal</div>
+      </div>
+      <div class="screen-art"><div class="rune rune-one">ᚷ</div><div class="rune rune-two">ᛟ</div><div class="sun-disc"></div><div class="sword-art">†</div></div>
+    </section>
+    <section id="pause-screen" class="screen">
+      <div class="screen-card small-card"><div class="eyebrow"><span></span> THE DUNGEON WAITS <span></span></div><h2>PAUSED</h2><p>Catch your breath, champion.</p><button id="resume-button" class="primary-button">RETURN TO BATTLE <span>→</span></button><button id="restart-button" class="text-button">RESTART RUN</button></div>
+    </section>
+    <section id="gameover-screen" class="screen">
+      <div class="screen-card small-card"><div class="eyebrow"><span></span> YOUR QUEST ENDS HERE <span></span></div><h2 id="end-title">FALLEN</h2><p id="end-copy">The labyrinth claims another hero.</p><div class="final-score">FINAL SCORE <b id="final-score">0000</b></div><button id="again-button" class="primary-button">RISE AGAIN <span>→</span></button></div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
